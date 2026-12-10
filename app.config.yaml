@@ -1,0 +1,43 @@
+extensions:
+  aem/assets/assetsview/1:
+    $include: src/aem-assets-assetsview-1/ext.config.yaml
+
+productDependencies:
+  - code: AEM
+    minVersion: '0.0.0'
+    maxVersion: '999.999.999'
+
+configSchema:
+  title: 'Workfront Approval Status for AEM Assets View'
+  description: 'Displays Workfront approval status, history, and project/task context in the Asset Details side rail.'
+  properties:
+    - title: 'Workfront Instance URL'
+      type: 'string'
+      description: 'Base URL of the Workfront instance in the same IMS Org (e.g. https://yourorg.my.workfront.com)'
+      envKey: 'WF_HOST'
+    - title: 'Workfront Subdomain (Unified Approvals)'
+      type: 'string'
+      description: 'Subdomain sent in x-gw-subdomain for Unified Approvals API (e.g. yourorg)'
+      envKey: 'WF_SUBDOMAIN'
+    - title: 'AEM Author URL'
+      type: 'string'
+      description: 'Default AEM as a Cloud Service Author URL (e.g. https://author-p59602-e520244.adobeaemcloud.com)'
+      envKey: 'AEM_HOST'
+    - title: 'Expected IMS Org ID'
+      type: 'string'
+      description: 'IMS Org ID allowed to invoke this extension (e.g. 4A603BC061E191130A495FEF@AdobeOrg)'
+      envKey: 'EXPECTED_IMS_ORG'
+    - title: 'Workfront API Key (Optional, for Unified Approvals)'
+      type: 'string'
+      secret: true
+      description: 'Adobe Developer Console Client ID subscribed to the Adobe Workfront API'
+      envKey: 'WF_API_KEY'
+    - title: 'Workfront OAuth S2S Client ID (Optional fallback)'
+      type: 'string'
+      description: 'OAuth Server-to-Server Client ID if user token passthrough is unavailable'
+      envKey: 'WF_CLIENT_ID'
+    - title: 'Workfront OAuth S2S Client Secret (Optional fallback)'
+      type: 'string'
+      secret: true
+      description: 'OAuth Server-to-Server Client Secret'
+      envKey: 'WF_CLIENT_SECRET'

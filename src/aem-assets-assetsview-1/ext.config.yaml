@@ -1,0 +1,34 @@
+operations:
+  view:
+    - type: web
+      impl: index.html
+actions: actions
+web: web-src
+hooks:
+  post-app-deploy: ./hooks/post-deploy.js
+runtimeManifest:
+  packages:
+    aem-assets-assetsview-1:
+      license: Apache-2.0
+      inputs:
+        LOG_LEVEL: info
+        WF_HOST: $WF_HOST
+        WF_SUBDOMAIN: $WF_SUBDOMAIN
+        WF_API_VERSION: $WF_API_VERSION
+        AEM_HOST: $AEM_HOST
+        EXPECTED_IMS_ORG: $EXPECTED_IMS_ORG
+        WF_API_KEY: $WF_API_KEY
+        WF_CLIENT_ID: $WF_CLIENT_ID
+        WF_CLIENT_SECRET: $WF_CLIENT_SECRET
+      actions:
+        wf-status:
+          function: actions/wf-status/index.js
+          web: 'yes'
+          runtime: nodejs:22
+          limits:
+            timeout: 30000
+            memorySize: 256
+          annotations:
+            require-adobe-auth: true
+            provide-api-key: true
+            final: true

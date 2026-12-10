@@ -1,0 +1,22 @@
+{
+  "name": "Workfront Approval Status",
+  "id": "aemassets-wfstatus",
+  "description": "Displays an asset's Workfront approval status, history, and work context in AEM Assets View Details side rail.",
+  "version": "0.1.0",
+  "detailsSidePanels": [
+    {
+      "tooltip": "Workfront Approvals",
+      "title": "Workfront Approvals",
+      "icon": "CheckmarkCircle",
+      "id": "wf-approval-status",
+      "componentName": "WfStatusPanel"
+    }
+  ],
+  "actionBarActions": [],
+  "headerMenuButtons": [],
+  "runtimeActions": [
+    {
+      "name": "wf-status"
+    }
+  ]
+}

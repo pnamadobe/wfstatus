@@ -1,0 +1,44 @@
+{
+  "name": "aemassets-wfstatus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AEM Assets View Details Side Panel displaying Workfront approval status, history, and work context",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node --test src/aem-assets-assetsview-1/test/*.test.js",
+    "build": "aio app build",
+    "dev": "aio app run",
+    "use:stage": "aio app use 721CrimsonBasilisk-767251-Stage.json --merge",
+    "use:prod": "aio app use 721CrimsonBasilisk-767251-Production.json --merge",
+    "deploy:stage": "npm run use:stage && aio app deploy --force-deploy",
+    "deploy:prod": "npm run use:prod && aio app deploy --force-deploy",
+    "undeploy": "aio app undeploy"
+  },
+  "dependencies": {
+    "@adobe/aio-sdk": "^6",
+    "@adobe/exc-app": "^0.2.21",
+    "@adobe/react-spectrum": "^3.4.0",
+    "@adobe/uix-guest": "^0.10.5",
+    "@spectrum-icons/workflow": "^3.2.0",
+    "core-js": "^3.6.4",
+    "react": "^16.13.1",
+    "react-dom": "^16.13.1",
+    "react-error-boundary": "^1.2.5",
+    "react-router-dom": "^6.3.0",
+    "regenerator-runtime": "^0.13.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.8.7",
+    "@babel/plugin-transform-react-jsx": "^7.8.3",
+    "@babel/polyfill": "^7.8.7",
+    "@babel/preset-env": "^7.8.7",
+    "chalk": "^4.1.2",
+    "js-yaml": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "aio-app-builder-templates": [
+    "@adobe/aem-assets-assetsview-ext-tpl"
+  ]
+}

@@ -10,8 +10,8 @@
     "dev": "aio app run",
     "use:stage": "aio app use 721CrimsonBasilisk-767251-Stage.json --merge",
     "use:prod": "aio app use 721CrimsonBasilisk-767251-Production.json --merge",
-    "deploy:stage": "npm run use:stage && aio app deploy --force-deploy",
-    "deploy:prod": "npm run use:prod && aio app deploy --force-deploy",
+    "deploy:stage": "npm run use:stage && aio app deploy --force-deploy --no-content-hash",
+    "deploy:prod": "npm run use:prod && aio app deploy --force-deploy --no-content-hash",
     "undeploy": "aio app undeploy"
   },
   "dependencies": {

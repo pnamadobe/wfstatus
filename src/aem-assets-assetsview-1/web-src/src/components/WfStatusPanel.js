@@ -83,9 +83,6 @@ export default function WfStatusPanel() {
 
   useEffect(() => {
     loadStatus();
-    const onFocus = () => loadStatus();
-    window.addEventListener('focus', onFocus);
-    return () => window.removeEventListener('focus', onFocus);
   }, [loadStatus]);
 
   const activeLink =

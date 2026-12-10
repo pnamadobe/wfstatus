@@ -68,6 +68,7 @@ function createWorkfrontClient({
   wfHost,
   wfSubdomain,
   wfLane,
+  wfExperienceBase,
   apiVersion = 'v22.0',
   authProvider,
   fetchImpl = fetch,
@@ -215,7 +216,7 @@ function createWorkfrontClient({
   }
 
   function buildLinks({ documentId, versionId, projectId, taskId, issueId }) {
-    const origin = wfHost.replace(/\/+$/, '');
+    const origin = (wfExperienceBase && String(wfExperienceBase).trim().replace(/\/+$/, '')) || wfHost.replace(/\/+$/, '');
     return {
       document:
         documentId && versionId

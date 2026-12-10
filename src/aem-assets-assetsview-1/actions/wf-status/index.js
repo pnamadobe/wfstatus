@@ -55,6 +55,7 @@ async function main(params, { fetchImpl = fetch } = {}) {
     const wfClient = createWorkfrontClient({
       wfHost,
       wfSubdomain: params.WF_SUBDOMAIN || '',
+      wfExperienceBase: params.WF_EXPERIENCE_BASE || '',
       apiVersion: params.WF_API_VERSION || 'v22.0',
       authProvider,
       fetchImpl,

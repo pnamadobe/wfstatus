@@ -26,7 +26,7 @@ import StatusBadge from './StatusBadge';
 import ApprovalStages from './ApprovalStages';
 import HistoryTimeline from './HistoryTimeline';
 import ContextCard from './ContextCard';
-import workfrontLogo from '../assets/workfront.png';
+import { workfrontLogo } from '../assets/workfrontLogo';
 
 export default function WfStatusPanel() {
   const [colorScheme, setColorScheme] = useState('light');
